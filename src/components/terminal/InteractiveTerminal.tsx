@@ -59,12 +59,15 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       const nextIndex = Math.max(historyIndex - 1, -1);
       setHistoryIndex(nextIndex);
       setInput(nextIndex === -1 ? '' : commandHistory[nextIndex]);
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
+    } else if (e.key === 'Tab' && !e.shiftKey) {
       const trimmed = input.trim().toLowerCase();
       if (!trimmed) return;
       const matches = Object.keys(COMMANDS).filter(cmd => cmd.startsWith(trimmed));
-      if (matches.length === 1) setInput(matches[0]);
+      // Only swallow Tab when it completes something, so keyboard users can leave the field.
+      if (matches.length === 1 && matches[0] !== input) {
+        e.preventDefault();
+        setInput(matches[0]);
+      }
     } else if (e.key === 'l' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       setHistory([]);

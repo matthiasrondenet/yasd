@@ -3,21 +3,6 @@ import { PALETTE, MONO } from '../../theme';
 import { HoverLink } from '../HoverLink';
 import { HeroTerminal } from '../HeroTerminal';
 
-const UPTIME_BARS = Array.from({ length: 30 }, (_, i) => ({
-  height: 14 + Math.abs(Math.sin(i * 1.7)) * 22,
-  isRecent: i > 25,
-}));
-
-const SYSTEM_INFO: [string, string][] = [
-  ['user', '@matthias'],
-  ['role', 'freelance_dev'],
-  ['stack', '.NET · React · TS'],
-  ['years', '12+'],
-  ['tz', 'GMT+1'],
-  ['status', '● not available'],
-  ['rate', 'on request'],
-];
-
 interface HeroSectionProps {
   isMobile: boolean;
   isNarrow: boolean;
@@ -37,7 +22,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isMobile, isNarrow }) 
     <section
       id="top"
       style={{
-        padding: `${isMobile ? 56 : 96}px ${hp}px ${spy}px`,
+        padding: `${isMobile ? 48 : 80}px ${hp}px ${spy}px`,
         position: 'relative',
         zIndex: 2,
       }}
@@ -45,29 +30,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isMobile, isNarrow }) 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: isNarrow ? '1fr' : '1fr 320px',
+          gridTemplateColumns: isNarrow ? '1fr' : 'minmax(0, 1fr) 380px',
           gap: isNarrow ? 40 : 56,
-          alignItems: 'start',
+          alignItems: 'center',
         }}
       >
         <div>
-          <div
-            style={{
-              fontSize: isMobile ? 10 : 11,
-              color: PALETTE.dim,
-              letterSpacing: '.15em',
-              marginBottom: 20,
-              textTransform: 'uppercase',
-            }}
-          >
-            yasd.sh · session opened
-          </div>
-
-          <HeroTerminal isMobile={isMobile} />
-
           <h1
             style={{
-              fontSize: isMobile ? 44 : isNarrow ? 64 : 80,
+              fontSize: isMobile ? 44 : isNarrow ? 64 : 'clamp(48px, 4.6vw, 76px)',
               lineHeight: 0.98,
               margin: 0,
               letterSpacing: '-.04em',
@@ -132,8 +103,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isMobile, isNarrow }) 
                 e.currentTarget.style.borderColor = PALETTE.ink;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = PALETTE.mute;
-                e.currentTarget.style.borderColor = PALETTE.ruleStrong;
+                e.currentTarget.style.color = PALETTE.warn;
+                e.currentTarget.style.borderColor = PALETTE.warn;
               }}
             >
               ./cli
@@ -141,57 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isMobile, isNarrow }) 
           </div>
         </div>
 
-        <aside
-          style={{
-            border: `1px solid ${PALETTE.rule}`,
-            padding: isMobile ? 18 : 22,
-            fontSize: isMobile ? 11 : 12,
-            lineHeight: 1.9,
-            background: 'rgba(255,255,255,.012)',
-          }}
-        >
-          <div
-            style={{
-              color: PALETTE.dim,
-              marginBottom: 14,
-              fontSize: 10,
-              letterSpacing: '.2em',
-              textTransform: 'uppercase',
-              display: 'flex',
-              justifyContent: 'space-between',
-            }}
-          >
-            <span>— system —</span>
-            <span>↻</span>
-          </div>
-          {SYSTEM_INFO.map(([key, value], i) => (
-            <div
-              key={i}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                padding: '5px 0',
-                borderBottom: i < SYSTEM_INFO.length - 1 ? `1px dashed ${PALETTE.rule}` : 'none',
-              }}
-            >
-              <span style={{ color: PALETTE.mute }}>{key}</span>
-              <span style={{ color: key === 'status' ? PALETTE.accent : undefined }}>{value}</span>
-            </div>
-          ))}
-          <div style={{ marginTop: 18, fontSize: 10, color: PALETTE.mute }}>// uptime (30d)</div>
-          <div style={{ display: 'flex', gap: 2, marginTop: 8, alignItems: 'end', height: 36 }}>
-            {UPTIME_BARS.map((bar, i) => (
-              <div
-                key={i}
-                style={{
-                  flex: 1,
-                  height: bar.height,
-                  background: bar.isRecent ? PALETTE.accent : 'rgba(126,231,135,.32)',
-                }}
-              />
-            ))}
-          </div>
-        </aside>
+        <HeroTerminal isMobile={isMobile} />
       </div>
     </section>
   );

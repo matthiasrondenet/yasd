@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { PALETTE } from '../theme';
+import { AVAILABLE_FROM } from '../constants';
 import { useTyped } from '../hooks/useTyped';
 
-type SequenceKind = 'cmd' | 'out' | 'md' | 'ok';
+type SequenceKind = 'cmd' | 'out' | 'md' | 'busy';
 
 interface SequenceLine {
   prompt: string;
@@ -10,20 +11,21 @@ interface SequenceLine {
   text: string;
 }
 
+// Only facts the headline and intro don't already say.
 const SEQUENCE: SequenceLine[] = [
-  { prompt: '$', kind: 'cmd', text: 'whoami' },
-  { prompt: '', kind: 'out', text: 'yet-another-software-developer' },
   { prompt: '$', kind: 'cmd', text: 'cat ./README.md' },
-  { prompt: '', kind: 'md', text: '# One dev. .NET + React. Finishes the work.' },
+  { prompt: '', kind: 'md', text: '# 12+ years. Fintech, banking.' },
   { prompt: '$', kind: 'cmd', text: './hire --status' },
-  { prompt: '', kind: 'ok', text: '● not available · until Q3 2026 · remote' },
+  { prompt: '', kind: 'busy', text: `● not available until ${AVAILABLE_FROM}` },
+  { prompt: '$', kind: 'cmd', text: 'cat ./env' },
+  { prompt: '', kind: 'out', text: 'remote · GMT+1 · rate on request' },
 ];
 
 const SEQUENCE_COLORS: Record<SequenceKind, string> = {
   cmd: PALETTE.ink,
   out: PALETTE.mute,
   md: PALETTE.cyan,
-  ok: PALETTE.accent,
+  busy: PALETTE.warn,
 };
 
 interface HeroTerminalProps {
@@ -49,11 +51,18 @@ export const HeroTerminal: React.FC<HeroTerminalProps> = ({ isMobile }) => {
     currentLine?.kind === 'cmd'
   );
 
-  const fontSize = isMobile ? 13 : 15;
-  const gap = isMobile ? 10 : 14;
+  const fontSize = isMobile ? 12 : 13;
+  const gap = 10;
 
   return (
-    <div style={{ marginBottom: isMobile ? 32 : 44, minHeight: isMobile ? 170 : 200 }}>
+    <div
+      style={{
+        border: `1px solid ${PALETTE.ruleStrong}`,
+        background: 'rgba(0,0,0,.35)',
+        padding: isMobile ? 16 : 22,
+        minHeight: isMobile ? 190 : 210,
+      }}
+    >
       {SEQUENCE.slice(0, step).map((line, i) => (
         <div
           key={i}

@@ -5,7 +5,7 @@ body {
   background: #0b0b0c;
   color: #e9e6df;
   font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 * {
@@ -16,6 +16,10 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 64px;
 }
 
 a {

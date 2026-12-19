@@ -54,7 +54,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isMobile, isNarr
             borderBottom: `2px solid ${PALETTE.accent}`,
           }}
         >
-          hello<span style={{ color: PALETTE.accent }}>@</span>yasd.dev
+          {EMAIL.split('@')[0]}
+          <span style={{ color: PALETTE.accent }}>@</span>
+          {EMAIL.split('@')[1]}
         </a>
         <span style={{ color: PALETTE.mute }}>&rdquo;</span>
         <span

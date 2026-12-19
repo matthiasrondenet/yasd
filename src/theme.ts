@@ -1,8 +1,8 @@
 export const PALETTE = {
   bg: '#0b0b0c',
   ink: '#e9e6df',
-  mute: '#6f6c63',
-  dim: '#45433d',
+  mute: '#928e83',
+  dim: '#7d7a70',
   rule: 'rgba(233,230,223,.09)',
   ruleStrong: 'rgba(233,230,223,.18)',
   accent: '#7ee787',

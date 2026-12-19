@@ -1,5 +1,5 @@
 import { PALETTE } from '../../theme';
-import { LINKEDIN, MALT, GITHUB, EMAIL } from '../../constants';
+import { LINKEDIN, MALT, GITHUB, EMAIL, AVAILABLE_FROM } from '../../constants';
 import type { LineKind, CommandResult } from './types';
 
 export const lineColor = (kind: LineKind, accent: string): string => {
@@ -47,7 +47,7 @@ export const COMMANDS: Record<string, () => CommandResult> = {
     { kind: 'out', text: 'stack     .NET · C# · React · TypeScript' },
     { kind: 'out', text: 'exp       12+ years · fintech, banking, enterprise' },
     { kind: 'out', text: 'tz        GMT+1 (Europe)' },
-    { kind: 'out', text: 'status    accepting projects · Q2 / Q3 2026' },
+    { kind: 'out', text: 'status    not available before ' + AVAILABLE_FROM },
     { kind: 'link', text: 'linkedin  → ' + LINKEDIN, href: LINKEDIN },
   ],
   hire: () => [
